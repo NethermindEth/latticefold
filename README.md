@@ -12,15 +12,6 @@ Use `cargo bench --bench` to measure relevant parts of the protocol as well as t
 
 ## Building
 
-The [rust-toolchain](https://github.com/NethermindEth/latticefold/blob/main/rust-toolchain) file pins the version of the Rust toolchain, which the LatticeFold library builds with, to the specific version `nightly-2025-03-06`.
-
-One can install the `nightly-2025-03-06` toolchain by invoking:
-```bash
-rustup install nightly-2025-03-06
-```
-
-After that, use `cargo`, the standard Rust build tool, to build the library:
-
 ```bash
 git clone https://github.com/NethermindEth/latticefold.git
 cd latticefold
