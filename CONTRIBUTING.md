@@ -12,6 +12,7 @@ git config commit.gpgsign true
 ## Prerequisites
 
 * [Rust](https://www.rust-lang.org/tools/install)
+* Nightly rustfmt, as `rustfmt.toml` uses unstable options: `rustup toolchain install nightly --profile minimal --component rustfmt`. Format with `cargo +nightly fmt --all`.
 * [cargo deny](https://github.com/EmbarkStudios/cargo-deny)
 * [typos](https://github.com/crate-ci/typos?tab=readme-ov-file#install)
 * [cargo sort](https://github.com/DevinR528/cargo-sort)

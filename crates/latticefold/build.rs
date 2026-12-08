@@ -17,32 +17,21 @@ fn generate_code_for_examples() {
 
     let dest_path = Path::new(&out_dir).join("examples_generated.rs");
 
-    let b;
-    let l;
-    let b_small;
-    let k;
-    let kappa;
-    let wit_len;
-    let x_len;
-
-    let ring = std::env::var("RING").unwrap_or("Goldilocks".to_string());
-    if ring != "StarkPrime" {
-        b = std::env::var("PARAM_B").unwrap_or("1 << 15".to_string());
-        l = std::env::var("PARAM_L").unwrap_or("5".to_string());
-        b_small = std::env::var("PARAM_B_SMALL").unwrap_or("2".to_string());
-        k = std::env::var("PARAM_K").unwrap_or("15".to_string());
-        kappa = std::env::var("PARAM_KAPPA").unwrap_or("4".to_string());
-        wit_len = std::env::var("PARAM_WIT_LEN").unwrap_or("4".to_string());
-        x_len = std::env::var("PARAM_X_LEN").unwrap_or("1".to_string());
+    let ring = env::var("RING").unwrap_or_else(|_| "Goldilocks".into());
+    let (default_b, default_l, default_k) = if ring != "StarkPrime" {
+        ("1 << 15", "5", "15")
     } else {
-        b = std::env::var("PARAM_B").unwrap_or("1073741824u128".to_string());
-        l = std::env::var("PARAM_L").unwrap_or("9".to_string());
-        b_small = std::env::var("PARAM_B_SMALL").unwrap_or("2".to_string());
-        k = std::env::var("PARAM_K").unwrap_or("30".to_string());
-        kappa = std::env::var("PARAM_KAPPA").unwrap_or("4".to_string());
-        wit_len = std::env::var("PARAM_WIT_LEN").unwrap_or("4".to_string());
-        x_len = std::env::var("PARAM_X_LEN").unwrap_or("1".to_string());
-    }
+        ("1073741824u128", "9", "30")
+    };
+
+    let param = |name: &str, default: &str| env::var(name).unwrap_or_else(|_| default.into());
+    let b = param("PARAM_B", default_b);
+    let l = param("PARAM_L", default_l);
+    let b_small = param("PARAM_B_SMALL", "2");
+    let k = param("PARAM_K", default_k);
+    let kappa = param("PARAM_KAPPA", "4");
+    let wit_len = param("PARAM_WIT_LEN", "4");
+    let x_len = param("PARAM_X_LEN", "1");
 
     let mut generated_code = format!(
         r#"
